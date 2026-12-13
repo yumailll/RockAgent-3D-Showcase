@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>岩见 · RockAgent 3D</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#101e26;color:#edf5f1;font-family:system-ui,"Microsoft YaHei",sans-serif;line-height:1.85}main{max-width:1080px;margin:auto;padding:28px 24px}nav{padding-bottom:20px;border-bottom:1px solid #344c56;letter-spacing:.1em}header{padding:60px 0 36px}h1{font-size:clamp(2.4rem,6vw,4.5rem);line-height:1.2;margin:20px 0}h2{font-size:1.7rem}p{color:#b7cbd0}.tag{color:#a4e0c1;letter-spacing:.1em}.subtitle{font-size:1.3rem}.notice{border-left:3px solid #a4e0c1;background:#1b3435;padding:18px 22px;margin:24px 0;color:#e2f0e8}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{border:1px solid #344c56;border-radius:10px;padding:22px;background:#1a2c35}.metric{font-size:2.2rem;font-weight:700;color:#a4e0c1}section{border-top:1px solid #344c56;padding:30px 0}a{color:#a4e0c1;text-underline-offset:4px}a:focus-visible{outline:3px solid #a4e0c1;outline-offset:4px}.button{display:inline-block;padding:10px 22px;border:1px solid #a4e0c1;border-radius:8px;text-decoration:none;margin-top:12px}figure{margin:24px 0;background:#fff;color:#24414a;border-radius:10px;overflow:hidden}img{display:block;width:100%;height:auto}figcaption{padding:14px 20px;font-size:.9rem}ul{padding-left:22px;color:#b7cbd0}footer{padding:24px 0;color:#b7cbd0;font-size:.85rem}@media(max-width:700px){.grid{grid-template-columns:1fr}header{padding-top:36px}main{padding:22px 18px}}
+</style>
+</head>
+<body><main>
+<nav>岩见 / ROCKAGENT 3D</nav>
+<header><div class="tag">本地分析 · 三维展示 · 结果可追溯</div><h1>从灰度切片，<br>看见岩石内部。</h1><p class="subtitle">岩石三维表征与智能分析助手</p><p>将数据导入、结构分割、三维重建、定量统计与结果解读串联起来，让岩石微观结构不仅能被看见，也能被复核。</p><a class="button" href="#demo">查看合成样例</a><div class="notice"><strong>这是静态作品展示，不是完整在线软件。</strong><br>此页面不上传或处理 CT 数据、不运行语言模型，也不提供原程序源码。完整功能在本地程序中运行。</div></header>
+<section id="demo"><div class="tag">SYNTHETIC DEMONSTRATION</div><h2>一份说明分析流程的合成样例</h2><p>64 × 64 × 64 体素，体素间距 2 × 2 × 2 μm；物理范围为 128 × 128 × 128 μm。以下数字仅描述本样例，不代表真实样品或通用精度。</p><div class="grid"><div class="card">体积孔隙率<div class="metric">23.622%</div></div><div class="card">候选颗粒<div class="metric">195 个</div></div><div class="card">触边候选颗粒<div class="metric">147 个</div></div></div><figure><img src="assets/rotation.gif" alt="合成样例中完整样品与孔隙结构的预计算旋转动画"><figcaption>本地程序生成的动画，不是网页实时重建。真实数据效果需要另行验证。</figcaption></figure><details><summary>查看静态模型与统计图表</summary><figure><img src="assets/preview.png" alt="合成样例三维静态预览" loading="lazy"><figcaption>合成样例三维预览。</figcaption></figure><figure><img src="assets/charts.png" alt="原始切片、分相、逐层孔隙率及粒径分布等统计图" loading="lazy"><figcaption>统计来自原分辨率体素标签，而非简化显示网格。</figcaption></figure></details></section>
+<section><div class="tag">DESKTOP WORKFLOW</div><h2>本地程序如何工作</h2><p>数据导入 → 灰度分相 → 候选颗粒划分 → 三维重建 → 统计导出 → 辅助解读</p><div class="grid"><article class="card"><h3>结构可视化</h3><p>支持三维 NPY、多页灰度 TIFF 和有序灰度切片。原程序可旋转、缩放、切换对象、查看单颗粒及进行表面裁切。</p></article><article class="card"><h3>测量可追溯</h3><p>记录掩膜、体素间距、阈值和统计口径，可导出 CSV、JSON、VTP、图表、动画及离线报告。</p></article><article class="card"><h3>智能辅助解读</h3><p>本地程序可连接本机 Qwen，对既有测量结果进行受约束问答；语言模型不替代图像处理和实验验证。</p></article></div></section>
+<section><div class="tag">SCOPE & LIMITATIONS</div><h2>功能边界</h2><ul><li>采用 Otsu、连通域或分水岭、VTK Marching Cubes 等通用方法，重点在于工作流整合，不将通用算法宣称为原创。</li><li>灰度相不等于已鉴定矿物，候选颗粒不直接等于晶体学晶粒。</li><li>展示采用合成数据，已附报告未启用语言模型生成；合成样例自检不是实测精度证明。</li><li>此版本不宣称已经实现真实数据深度分割训练、渗透率预测或工程安全评价。</li><li>程序源码保持私有。本页只提供展示必需的说明、合成样例图片和动画。</li></ul></section>
+<footer>RockAgent 3D · 1.2.0 · 原程序署名：余脉<br>面向岩石微观结构的研究与教学辅助原型；真实工程应用仍需独立验证。</footer>
+</main></body></html>
